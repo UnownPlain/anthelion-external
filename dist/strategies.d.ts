@@ -1,3 +1,20 @@
+import "./release-notes2.js";
+import { z } from "zod";
+declare const sourceforgeSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
+  project: z.ZodString;
+  method: z.ZodOptional<z.ZodDefault<z.ZodLiteral<"json">>>;
+  platform: z.ZodOptional<z.ZodDefault<z.ZodEnum<{
+    linux: "linux";
+    mac: "mac";
+    windows: "windows";
+  }>>>;
+  regex: z.ZodString;
+}, z.core.$strict>, z.ZodObject<{
+  project: z.ZodString;
+  method: z.ZodLiteral<"rss">;
+  file: z.ZodOptional<z.ZodString>;
+}, z.core.$strict>], "method">;
+type SourceForgeOptions = z.infer<typeof sourceforgeSchema>;
 export type MatchStrategyOptions = {
   url: string;
   regex: RegExp;
@@ -97,9 +114,7 @@ export declare function redirectMatch(options: Omit<MatchStrategyOptions, 'url'>
 export declare function sortVersions(options: MatchStrategyOptions): Promise<{
   version: string;
 }>;
-export declare function sourceforge(options: {
-  project: string;
-  file?: string;
-}): Promise<{
+export declare function sourceforge(options: SourceForgeOptions): Promise<{
   version: string;
 }>;
+export {};
