@@ -58,7 +58,8 @@ jobs:
         run: |
           rm -rf ../dist ../package.json
           cp -R dist ..
-          bun pm pkg delete devDependencies scripts packageManager
+          bun pm pkg delete devDependencies scripts packageManager patchedDependencies \
+            dependencies.ai-sdk-provider-codex-cli
           cp package.json ..
 
       - name: Commit and push
