@@ -11,13 +11,17 @@ export declare const urlsSchema: z.ZodPipe<z.ZodFunction<z.ZodTuple<readonly [],
   nestedInstallerMatches?: string[] | undefined;
 })[]>, z.core.$InferOuterFunctionType<z.ZodTuple<readonly [], null>, z.ZodCustom<PromiseLike<UrlsReturnInput> | UrlsReturnInput, PromiseLike<UrlsReturnInput> | UrlsReturnInput>>>>;
 export type Urls = z.output<typeof urlsSchema>;
+declare const resolvedReleaseNotesSchema: z.ZodObject<{
+  releaseNotes: z.ZodOptional<z.ZodString>;
+  releaseNotesUrl: z.ZodOptional<z.ZodURL>;
+}, z.core.$strip>;
 export declare const ScriptShardResult: z.ZodObject<{
   urls: z.ZodPipe<z.ZodFunction<z.ZodTuple<readonly [], null>, z.ZodCustom<PromiseLike<UrlsReturnInput> | UrlsReturnInput, PromiseLike<UrlsReturnInput> | UrlsReturnInput>>, z.ZodTransform<() => Promise<(string | {
     url: string;
     architecture?: "arm" | "arm64" | "neutral" | "x64" | "x86" | undefined;
     nestedInstallerMatches?: string[] | undefined;
   })[]>, z.core.$InferOuterFunctionType<z.ZodTuple<readonly [], null>, z.ZodCustom<PromiseLike<UrlsReturnInput> | UrlsReturnInput, PromiseLike<UrlsReturnInput> | UrlsReturnInput>>>>;
-  releaseNotes: z.ZodOptional<z.ZodUnion<readonly [z.ZodDiscriminatedUnion<[z.ZodObject<{
+  releaseNotes: z.ZodUnion<readonly [z.ZodOptional<z.ZodUnion<readonly [z.ZodDiscriminatedUnion<[z.ZodObject<{
     source: z.ZodLiteral<ReleaseNotesSource.Html>;
     sourceUrl: z.ZodString;
     regex: z.ZodOptional<z.ZodString>;
@@ -79,7 +83,10 @@ export declare const ScriptShardResult: z.ZodObject<{
     cleanup: z.ZodOptional<z.ZodBoolean>;
   }, z.core.$strip>], "source">, z.ZodObject<{
     releaseNotesUrl: z.ZodString;
-  }, z.core.$strict>]>>;
+  }, z.core.$strict>]>>, z.ZodPipe<z.ZodCustom<() => Promise<z.input<typeof resolvedReleaseNotesSchema>>, () => Promise<z.input<typeof resolvedReleaseNotesSchema>>>, z.ZodTransform<() => Promise<{
+    releaseNotes?: string | undefined;
+    releaseNotesUrl?: string | undefined;
+  }>, () => Promise<z.input<typeof resolvedReleaseNotesSchema>>>>]>;
   replace: z.ZodOptional<z.ZodBoolean>;
   skipPrCheck: z.ZodDefault<z.ZodBoolean>;
   ignoreOtherPrs: z.ZodDefault<z.ZodBoolean>;
