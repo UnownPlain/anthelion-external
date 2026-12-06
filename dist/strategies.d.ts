@@ -1,5 +1,5 @@
-import "./release-notes2.js";
 import { z } from "zod";
+import "./release-notes2.js";
 declare const sourceforgeSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
   project: z.ZodString;
   method: z.ZodOptional<z.ZodDefault<z.ZodLiteral<"json">>>;

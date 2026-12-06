@@ -1,6 +1,6 @@
-import { z } from "zod";
 import { Komac } from "@unownplain/anthelion-komac";
 import { LanguageModel } from "ai";
+import { z } from "zod";
 declare const configSchema: z.ZodObject<{
   shardsDirectory: z.ZodDefault<z.ZodString>;
   concurrency: z.ZodDefault<z.ZodInt>;
@@ -65,10 +65,6 @@ export declare const config: {
 export type ResolvedAnthelionConfig = typeof config;
 export declare const githubClient: import("@octokit/core").Octokit & {
   paginate: import("@octokit/plugin-paginate-rest").PaginateInterface;
-} & import("@octokit/plugin-paginate-graphql").paginateGraphQLInterface & import("@octokit/plugin-rest-endpoint-methods").Api & {
-  retry: {
-    retryRequest: (error: import("octokit").RequestError, retries: number, retryAfter: number) => import("octokit").RequestError;
-  };
-};
+} & import("@octokit/plugin-paginate-graphql").paginateGraphQLInterface & import("@octokit/plugin-rest-endpoint-methods").Api & import("@octokit/plugin-retry").RetryPlugin;
 export declare const komac: Komac;
 export {};
