@@ -43,9 +43,9 @@
 		"./package.json": "./package.json"
 	},
 	"dependencies": {
-		"@rcompat/fs": "0.40.0",
-		"@unownplain/anthelion-komac": "0.0.89",
-		"ai": "7.0.183",
+		"@rcompat/fs": "0.42.0",
+		"@unownplain/anthelion-komac": "0.0.90",
+		"ai": "7.0.188",
 		"ansis": "4.5.0",
 		"es-toolkit": "1.53.2",
 		"ky": "2.2.0",

@@ -1,4 +1,5 @@
 import { i as ReleaseNotesSource } from "./release-notes2.js";
+import { ReleaseNotesInput } from "@unownplain/anthelion-komac";
 import { z } from "zod";
 type UrlsReturnInput = unknown[] | {
   url: unknown;
@@ -83,10 +84,7 @@ export declare const ScriptShardResult: z.ZodObject<{
     cleanup: z.ZodOptional<z.ZodBoolean>;
   }, z.core.$strip>], "source">, z.ZodObject<{
     releaseNotesUrl: z.ZodString;
-  }, z.core.$strict>]>>, z.ZodPipe<z.ZodCustom<() => Promise<z.input<typeof resolvedReleaseNotesSchema>>, () => Promise<z.input<typeof resolvedReleaseNotesSchema>>>, z.ZodTransform<() => Promise<{
-    releaseNotes?: string | undefined;
-    releaseNotesUrl?: string | undefined;
-  }>, () => Promise<z.input<typeof resolvedReleaseNotesSchema>>>>]>;
+  }, z.core.$strict>]>>, z.ZodPipe<z.ZodCustom<() => Promise<z.input<typeof resolvedReleaseNotesSchema>>, () => Promise<z.input<typeof resolvedReleaseNotesSchema>>>, z.ZodTransform<() => Promise<ReleaseNotesInput>, () => Promise<z.input<typeof resolvedReleaseNotesSchema>>>>]>;
   replace: z.ZodOptional<z.ZodBoolean>;
   skipPrCheck: z.ZodDefault<z.ZodBoolean>;
   ignoreOtherPrs: z.ZodDefault<z.ZodBoolean>;
