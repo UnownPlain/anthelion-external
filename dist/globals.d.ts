@@ -1,3 +1,4 @@
+import { releaseNotesToPlainText } from "@unownplain/anthelion-komac";
 import { z } from "zod";
 import { a as getReleaseByTag, r as getLatestRelease } from "./github2.js";
 import { c as htmlRegex, d as match, i as compareVersions, o as getPath, p as parseString } from "./helpers2.js";
@@ -11,12 +12,12 @@ declare const helpers: Readonly<{
   htmlRegex: typeof htmlRegex;
   match: typeof match;
   parseString: typeof parseString;
-  getGithubClient: () => Promise<import("@octokit/core").Octokit & {
+  github: import("@octokit/core").Octokit & {
     paginate: import("@octokit/plugin-paginate-rest").PaginateInterface;
-  } & import("@octokit/plugin-paginate-graphql").paginateGraphQLInterface & import("@octokit/plugin-rest-endpoint-methods").Api & import("@octokit/plugin-retry").RetryPlugin>;
+  } & import("@octokit/plugin-paginate-graphql").paginateGraphQLInterface & import("@octokit/plugin-rest-endpoint-methods").Api & import("@octokit/plugin-retry").RetryPlugin;
   getLatestRelease: typeof getLatestRelease;
   getReleaseByTag: typeof getReleaseByTag;
-  getKomac: () => Promise<import("@unownplain/anthelion-komac").Komac>;
+  komac: import("@unownplain/anthelion-komac").Komac;
   targetRepository: {
     owner: string;
     repo: string;
@@ -29,7 +30,7 @@ declare const helpers: Readonly<{
       [key: string]: string;
     };
   }>;
-  releaseNotesToPlainText(content: string, format: 'markdown' | 'html'): Promise<string | null>;
+  releaseNotesToPlainText: typeof releaseNotesToPlainText;
 }>;
 type DefineShard = typeof defineShard;
 declare global {

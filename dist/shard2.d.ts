@@ -1,16 +1,11 @@
+import { InstallerOverrides } from "@unownplain/anthelion-komac";
 import { z } from "zod";
 import { i as getLatestReleaseFromRedirect, r as getLatestRelease } from "./github2.js";
 import { a as json, c as redirectMatch, d as tauri, f as toDesktop, i as electronBuilder, l as sortVersions, m as yaml, o as msDownloadCenter, p as xml, r as appinstaller, s as pageMatch, u as sourceforge } from "./strategies2.js";
 import { r as ReleaseNotesInput } from "./release-notes2.js";
 declare const urlsSchema: z.ZodArray<z.ZodUnion<readonly [z.ZodString, z.ZodObject<{
   url: z.ZodString;
-  architecture: z.ZodOptional<z.ZodEnum<{
-    arm: "arm";
-    arm64: "arm64";
-    neutral: "neutral";
-    x64: "x64";
-    x86: "x86";
-  }>>;
+  overrides: z.ZodOptional<z.ZodType<InstallerOverrides, InstallerOverrides, z.core.$ZodTypeInternals<InstallerOverrides, InstallerOverrides>>>;
   nestedInstallerMatches: z.ZodOptional<z.ZodArray<z.ZodString>>;
 }, z.core.$strip>]>>;
 declare const versionSchema: z.ZodUnion<readonly [z.ZodString, z.ZodObject<{

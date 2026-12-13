@@ -1,3 +1,4 @@
+import { Komac } from "@unownplain/anthelion-komac";
 import { LanguageModel } from "ai";
 import { z } from "zod";
 declare const configSchema: z.ZodObject<{
@@ -9,7 +10,7 @@ declare const configSchema: z.ZodObject<{
   stepSummary: z.ZodOptional<z.ZodString>;
   github: z.ZodOptional<z.ZodObject<{
     token: z.ZodOptional<z.ZodString>;
-    forkOwner: z.ZodOptional<z.ZodString>;
+    forkRepository: z.ZodOptional<z.ZodString>;
     repository: z.ZodOptional<z.ZodObject<{
       owner: z.ZodString;
       repo: z.ZodString;
@@ -44,7 +45,7 @@ export declare const config: {
   stepSummary: string | undefined;
   github: {
     token: string | undefined;
-    forkOwner: string | undefined;
+    forkRepository: string | undefined;
     repository: {
       owner: string;
       repo: string;
@@ -62,8 +63,8 @@ export declare const config: {
   } | undefined;
 };
 export type ResolvedAnthelionConfig = typeof config;
-export declare const getGithubClient: () => Promise<import("@octokit/core").Octokit & {
+export declare const github: import("@octokit/core").Octokit & {
   paginate: import("@octokit/plugin-paginate-rest").PaginateInterface;
-} & import("@octokit/plugin-paginate-graphql").paginateGraphQLInterface & import("@octokit/plugin-rest-endpoint-methods").Api & import("@octokit/plugin-retry").RetryPlugin>;
-export declare const getKomac: () => Promise<import("@unownplain/anthelion-komac").Komac>;
+} & import("@octokit/plugin-paginate-graphql").paginateGraphQLInterface & import("@octokit/plugin-rest-endpoint-methods").Api & import("@octokit/plugin-retry").RetryPlugin;
+export declare const komac: Komac;
 export {};
