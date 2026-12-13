@@ -13,12 +13,16 @@
 		"dist"
 	],
 	"type": "module",
-	"main": "./dist/schema/script-shard.js",
-	"types": "./dist/script-shard.d.ts",
+	"main": "./dist/schema/shard.js",
+	"types": "./dist/shard.d.ts",
 	"exports": {
 		".": {
-			"types": "./dist/script-shard.d.ts",
-			"default": "./dist/schema/script-shard.js"
+			"types": "./dist/shard.d.ts",
+			"default": "./dist/schema/shard.js"
+		},
+		"./globals": {
+			"types": "./dist/globals.d.ts",
+			"default": "./dist/globals.js"
 		},
 		"./config": {
 			"types": "./dist/config.d.ts",
@@ -48,9 +52,9 @@
 		"ai": "7.0.188",
 		"ansis": "4.5.0",
 		"es-toolkit": "1.53.2",
-		"ky": "2.2.0",
+		"ky": "2.3.0",
 		"octokit": "5.0.7",
-		"txml": "6.0.3",
+		"txml": "6.0.4",
 		"zod": "4.6.7"
 	}
 }

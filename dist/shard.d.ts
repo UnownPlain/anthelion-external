@@ -1,0 +1,2 @@
+import { a as resolvedNotes, i as discoverySchema, n as Version, o as urlsSchema, r as defineShard, s as versionSchema, t as Shard } from "./shard2.js";
+export { Shard, Version, defineShard, discoverySchema, resolvedNotes, urlsSchema, versionSchema };
