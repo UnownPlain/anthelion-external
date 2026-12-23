@@ -1,2 +1,2 @@
-import { a as json, c as redirectMatch, d as tauri, f as toDesktop, i as electronBuilder, l as sortVersions, m as yaml, n as SourceForgeOptions, o as msDownloadCenter, p as xml, r as appinstaller, s as pageMatch, t as MatchStrategyOptions, u as sourceforge } from "./strategies2.js";
+import { MatchStrategyOptions, SourceForgeOptions, appinstaller, electronBuilder, json, msDownloadCenter, pageMatch, redirectMatch, sortVersions, sourceforge, tauri, toDesktop, xml, yaml } from "./strategies2.js";
 export { MatchStrategyOptions, SourceForgeOptions, appinstaller, electronBuilder, json, msDownloadCenter, pageMatch, redirectMatch, sortVersions, sourceforge, tauri, toDesktop, xml, yaml };

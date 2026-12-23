@@ -1,1 +1,1 @@
-export{t as config,n as github,r as komac}from"./config2.js";
+export{config,github,komac}from"./config2.js";

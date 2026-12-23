@@ -1,5 +1,5 @@
 import "./globals2.js";
-import { t as Shard } from "./shard2.js";
+import { Shard } from "./shard2.js";
 export type PackageJob = {
   name: string;
   load: () => Shard | Promise<Shard>;

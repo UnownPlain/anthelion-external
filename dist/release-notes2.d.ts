@@ -1,5 +1,5 @@
 import { z } from "zod";
-declare const ReleaseNotesSource: {
+export declare const ReleaseNotesSource: {
   readonly Html: 'html';
   readonly Markdown: 'markdown';
   readonly PlainText: 'plain-text';
@@ -8,14 +8,14 @@ declare const ReleaseNotesSource: {
   readonly Yaml: 'yaml';
   readonly BrowserRendering: 'browser-rendering';
 };
-type ReleaseNotesSource = (typeof ReleaseNotesSource)[keyof typeof ReleaseNotesSource];
+export type ReleaseNotesSource = (typeof ReleaseNotesSource)[keyof typeof ReleaseNotesSource];
 declare const nestedSource: z.ZodEnum<{
   html: "html";
   markdown: "markdown";
   "plain-text": "plain-text";
 }>;
-type NestedReleaseNotesSource = z.infer<typeof nestedSource>;
-declare const releaseNotesSchema: z.ZodOptional<z.ZodUnion<readonly [z.ZodDiscriminatedUnion<[z.ZodObject<{
+export type NestedReleaseNotesSource = z.infer<typeof nestedSource>;
+export declare const releaseNotesSchema: z.ZodOptional<z.ZodUnion<readonly [z.ZodDiscriminatedUnion<[z.ZodObject<{
   sourceUrl: z.ZodString;
   releaseNotesUrl: z.ZodOptional<z.ZodString>;
   characterLimit: z.ZodOptional<z.ZodInt>;
@@ -78,6 +78,6 @@ declare const releaseNotesSchema: z.ZodOptional<z.ZodUnion<readonly [z.ZodDiscri
 }, z.core.$strip>], "source">, z.ZodObject<{
   releaseNotesUrl: z.ZodString;
 }, z.core.$strict>]>>;
-type ReleaseNotesInput = z.input<typeof releaseNotesSchema>;
-type ReleaseNotesConfig = z.output<typeof releaseNotesSchema>;
-export { releaseNotesSchema as a, ReleaseNotesSource as i, ReleaseNotesConfig as n, ReleaseNotesInput as r, NestedReleaseNotesSource as t };
+export type ReleaseNotesInput = z.input<typeof releaseNotesSchema>;
+export type ReleaseNotesConfig = z.output<typeof releaseNotesSchema>;
+export {};

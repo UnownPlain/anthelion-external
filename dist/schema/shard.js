@@ -1,1 +1,1 @@
-export{t as defineShard,n as discoverySchema,r as resolvedNotes,i as urlsSchema,a as versionSchema}from"../shard.js";
+export{defineShard,discoverySchema,resolvedNotes,urlsSchema,versionSchema}from"../shard.js";

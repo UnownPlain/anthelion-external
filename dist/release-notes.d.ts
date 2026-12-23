@@ -1,2 +1,2 @@
-import { a as releaseNotesSchema, i as ReleaseNotesSource, n as ReleaseNotesConfig, r as ReleaseNotesInput, t as NestedReleaseNotesSource } from "./release-notes2.js";
+import { NestedReleaseNotesSource, ReleaseNotesConfig, ReleaseNotesInput, ReleaseNotesSource, releaseNotesSchema } from "./release-notes2.js";
 export { NestedReleaseNotesSource, ReleaseNotesConfig, ReleaseNotesInput, ReleaseNotesSource, releaseNotesSchema };

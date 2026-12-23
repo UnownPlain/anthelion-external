@@ -14,8 +14,8 @@ type LatestFileCommitOptions = GitHubRepository & {
   branch?: string;
   path: string;
 };
-declare function getLatestFileCommit({ owner, repo, branch, path }: LatestFileCommitOptions): Promise<string>;
-declare function getLatestReleaseFromRedirect({ owner, repo, tagRegex }: GitHubRepository & {
+export declare function getLatestFileCommit({ owner, repo, branch, path }: LatestFileCommitOptions): Promise<string>;
+export declare function getLatestReleaseFromRedirect({ owner, repo, tagRegex }: GitHubRepository & {
   tagRegex?: RegExp;
 }): Promise<{
   version: string;
@@ -25,7 +25,7 @@ declare function getLatestReleaseFromRedirect({ owner, repo, tagRegex }: GitHubR
   assetNames: () => never[];
   urls: () => never[];
 }>;
-declare function getLatestRelease(options: LatestReleaseOptions): Promise<{
+export declare function getLatestRelease(options: LatestReleaseOptions): Promise<{
   version: string;
   tag: string;
   rawTag: string;
@@ -72,7 +72,7 @@ declare function getLatestRelease(options: LatestReleaseOptions): Promise<{
   assetNames: () => string[];
   urls: () => string[];
 }>;
-declare function getReleaseByTag(options: GitHubRepository & {
+export declare function getReleaseByTag(options: GitHubRepository & {
   tag: string;
 }): Promise<{
   url: string;
@@ -173,6 +173,6 @@ declare function getReleaseByTag(options: GitHubRepository & {
     rocket: number;
   };
 }>;
-declare function getRepositoryHeadSha(): Promise<string>;
-declare function closeAllButMostRecentPR(packageIdentifier: string): Promise<void>;
-export { getReleaseByTag as a, getLatestReleaseFromRedirect as i, getLatestFileCommit as n, getRepositoryHeadSha as o, getLatestRelease as r, closeAllButMostRecentPR as t };
+export declare function getRepositoryHeadSha(): Promise<string>;
+export declare function closeAllButMostRecentPR(packageIdentifier: string): Promise<void>;
+export {};
