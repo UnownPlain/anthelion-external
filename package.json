@@ -51,10 +51,10 @@
 		"./package.json": "./package.json"
 	},
 	"dependencies": {
-		"@rcompat/fs": "0.48.0",
+		"@rcompat/fs": "0.49.0",
 		"@unownplain/anthelion-komac": "0.0.95",
 		"ai": "7.1.20",
-		"ansis": "4.6.0",
+		"ansis": "4.6.1",
 		"es-toolkit": "1.54.0",
 		"ky": "2.3.0",
 		"octokit": "5.0.7",
