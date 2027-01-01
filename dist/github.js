@@ -1,1 +1,1 @@
-export{closeAllButMostRecentPR,getLatestFileCommit,getLatestRelease,getLatestReleaseFromRedirect,getReleaseByTag,getRepositoryHeadSha}from"./github2.js";
+export{closeOlderPRs,getLatestFileCommit,getLatestRelease,getLatestReleaseFromRedirect,getReleaseByTag,getRepositoryHeadSha}from"./github2.js";
